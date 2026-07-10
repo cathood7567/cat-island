@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bjggbxeequfla"]
+
+[ext_resource type="Script" uid="uid://crc451y3nkki7" path="res://Scripts/player.gd" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://c7l0r5o5xt7bj" path="res://Textures/Cursor.png" id="2_gntrk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4guhl"]
+radius = 0.4038086
+height = 2.229065
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kyqiw"]
+size = Vector3(1, 0.86416626, 1.595581)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=2037338886]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_kyqiw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1273926196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11453247, 0)
+shape = SubResource("CapsuleShape3D_4guhl")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=566200110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8390503, -0.42070466)
+fov = 92.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=104384645]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=982171594]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cursor" type="Sprite2D" parent="CanvasLayer/Control" unique_id=239247101]
+position = Vector2(21, 38)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_gntrk")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1765698646]
+collision_layer = 8
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=740681490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00022888184, -1.2262573)
+shape = SubResource("BoxShape3D_kyqiw")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2063419034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3086235, -1.8085341)
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="Area3D" to="." method="_on_area_3d_area_exited"]

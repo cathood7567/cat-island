@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bu6q4j8vyfkjh"]
+
+[ext_resource type="Texture2D" uid="uid://bc8r1y4ci4s6s" path="res://Textures/Jump.png" id="1_chfh5"]
+[ext_resource type="Texture2D" uid="uid://cyxeh7tu6s4f6" path="res://Textures/PetButton.png" id="2_puttd"]
+[ext_resource type="Texture2D" uid="uid://46r6gtjv3kts" path="res://Textures/HoldButton.png" id="3_3jfbl"]
+
+[node name="Control" type="Control" unique_id=1007931989]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 418.0
+offset_right = -922.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1194470823]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -219.0
+offset_right = 231.00003
+grow_vertical = 0
+joystick_size = 200.0
+tip_size = 150.0
+action_left = &"Move_Left"
+action_right = &"Move_Right"
+action_up = &"Move_Forward"
+action_down = &"Move_Backward"
+visibility_mode = 1
+
+[node name="Jump" type="TouchScreenButton" parent="." unique_id=1341276397]
+position = Vector2(799, -164)
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("1_chfh5")
+action = "Jump"
+visibility_mode = 1
+
+[node name="Pet" type="TouchScreenButton" parent="." unique_id=157521346]
+position = Vector2(794, -332)
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("2_puttd")
+action = "Right_Click"
+visibility_mode = 1
+
+[node name="Hold" type="TouchScreenButton" parent="." unique_id=493466469]
+position = Vector2(638, -250)
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("3_3jfbl")
+action = "Left_Click"
+visibility_mode = 1

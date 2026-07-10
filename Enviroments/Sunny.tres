@@ -1,0 +1,15 @@
+[gd_resource type="Environment" format=3 uid="uid://dhem2tudycs6h"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gljuf"]
+sky_top_color = Color(0.3202616, 0.74359286, 0.9999998, 1)
+sky_horizon_color = Color(0.35989785, 0.88371366, 0.99609023, 1)
+ground_horizon_color = Color(0.81030077, 0.8811822, 0.9534911, 1)
+energy_multiplier = 0.9
+
+[sub_resource type="Sky" id="Sky_rlsjk"]
+sky_material = SubResource("ProceduralSkyMaterial_gljuf")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_rlsjk")
+volumetric_fog_enabled = true

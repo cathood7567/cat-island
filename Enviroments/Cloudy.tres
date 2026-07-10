@@ -1,0 +1,16 @@
+[gd_resource type="Environment" format=3 uid="uid://bli2wii7d7qka"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gljuf"]
+sky_top_color = Color(0.7160543, 0.860449, 0.90748227, 1)
+sky_horizon_color = Color(0.71732783, 0.85593677, 0.8770634, 1)
+ground_horizon_color = Color(0.81030077, 0.8811822, 0.9534911, 1)
+energy_multiplier = 0.9
+
+[sub_resource type="Sky" id="Sky_rlsjk"]
+sky_material = SubResource("ProceduralSkyMaterial_gljuf")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_rlsjk")
+fog_light_color = Color(0.72606707, 0.75237435, 0.7932998, 1)
+fog_density = 0.0
